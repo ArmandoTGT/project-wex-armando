@@ -1,0 +1,9 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: armando/project-wex-armando:1.0.0
+    container_name: wex-api
+    ports:
+      - "8080:8080"

@@ -1,0 +1,139 @@
+{
+	"info": {
+		"_postman_id": "190aa093-a3d2-412d-8766-86156fc68af2",
+		"name": "Project WEX Armando API",
+		"description": "Requests to import rates, create purchases, and convert them.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11382470"
+	},
+	"item": [
+		{
+			"name": "Import rates CSV",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"value": "",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/rates/import",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"rates",
+						"import"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search rates",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/rates?q=Brazil",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"rates"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "Brazil"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create purchase",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Purchase created', function () {",
+							"  pm.response.to.have.status(200);",
+							"  var data = pm.response.json();",
+							"  pm.environment.set('purchaseId', data.id);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"description\": \"Keyboard\",\n  \"transactionDate\": \"2025-06-31\",\n  \"amountUsd\": 123.45\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/purchases",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"purchases"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Convert purchase by description (Brazil-Real)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/purchases/{{purchaseId}}/convert?currency=Brazil-Real",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"purchases",
+						"{{purchaseId}}",
+						"convert"
+					],
+					"query": [
+						{
+							"key": "currency",
+							"value": "Brazil-Real"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	]
+}
